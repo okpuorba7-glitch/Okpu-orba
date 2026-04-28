@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okpu Orba – Community Payment Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{--g:#1a7a4a;--gl:#26a86a;--gd:#0f5233;--gold:#e8a020;--red:#d03030;--bg:#f2f7f4;--card:#fff;--text:#0d2b1a;--mu:#5a7a66;--bo:#c6dece;--sh:0 4px 24px rgba(26,122,74,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:linear-gradient(135deg,var(--gd),var(--g) 60%,var(--gl));color:#fff;padding:22px 20px 16px;text-align:center;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hbadge{display:inline-block;background:var(--gold);color:#fff;font-family:'Sora',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 12px;border-radius:20px;margin-bottom:7px;}
+header h1{font-family:'Sora',sans-serif;font-size:1.7rem;font-weight:800;letter-spacing:-.5px;}
+header p{font-size:.82rem;opacity:.8;margin-top:3px;}
+.hsw{margin-top:13px;position:relative;max-width:420px;margin-left:auto;margin-right:auto;}
+.hsl{font-size:.68rem;color:rgba(255,255,255,.75);margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.hsw input{width:100%;padding:11px 42px 11px 15px;border:2px solid rgba(255,255,255,.5);border-radius:30px;font-size:.9rem;font-family:'DM Sans',sans-serif;background:rgba(255,255,255,.15);color:#fff;outline:none;transition:all .2s;}
+.hsw input::placeholder{color:rgba(255,255,255,.7);}
+.hsw input:focus{background:rgba(255,255,255,.25);border-color:#fff;}
+.hsi{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:.95rem;opacity:.8;pointer-events:none;}
+.hsr{background:#fff;border-radius:14px;max-height:230px;overflow-y:auto;margin-top:6px;box-shadow:0 8px 32px rgba(0,0,0,.18);display:none;text-align:left;}
+.hsr.vis{display:block;}
+.hsri{padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f5f2;display:flex;align-items:center;gap:9px;transition:background .15s;color:var(--text);}
+.hsri:last-child{border-bottom:none;}
+.hsri:hover,.hsri:active{background:#f0faf5;}
+/* ADMIN BAR */
+.admin-bar{background:var(--gd);color:#fff;padding:8px 14px;display:none;align-items:center;justify-content:space-between;font-size:.76rem;}
+.admin-bar-name{font-weight:700;font-family:'Sora',sans-serif;}
+.admin-logout{background:rgba(255,255,255,.18);border:none;color:#fff;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;}
+.tabs{display:flex;background:var(--gd);}
+.tab-btn{flex:1;padding:12px 4px;background:none;border:none;color:rgba(255,255,255,.55);font-family:'Sora',sans-serif;font-size:.74rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.tab-btn.active{color:#fff;background:var(--g);border-bottom:3px solid var(--gold);}
+.tab-btn:hover:not(.active){color:#fff;background:rgba(255,255,255,.07);}
+main{padding:15px 13px 60px;max-width:700px;margin:0 auto;}
+/* SUMMARY */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px;}
+.sc{background:var(--card);border-radius:14px;padding:13px 11px;box-shadow:var(--sh);border-left:4px solid var(--gl);cursor:pointer;transition:all .18s;}
+.sc:hover{box-shadow:0 6px 20px rgba(26,122,74,.18);transform:translateY(-2px);}
+.sc.red{border-left-color:var(--red);}
+.scl{font-size:.66rem;color:var(--mu);text-transform:uppercase;letter-spacing:.8px;font-weight:600;}
+.scv{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:var(--g);}
+.sc.red .scv{color:var(--red);}
+.scs{font-size:.71rem;color:var(--mu);}
+.pbw{margin-top:4px;background:#e0ede6;border-radius:6px;height:6px;overflow:hidden;}
+.pb{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--g),var(--gl));transition:width .5s;}
+.pbl{font-size:.65rem;color:var(--mu);margin-top:2px;}
+.tap{font-size:.6rem;color:var(--mu);margin-top:4px;opacity:.75;}
+/* SEARCH */
+.sw{position:relative;margin-bottom:12px;}
+.sw input{width:100%;padding:12px 42px 12px 14px;border:2px solid var(--bo);border-radius:12px;font-size:.92rem;font-family:'DM Sans',sans-serif;background:#fff;color:var(--text);outline:none;transition:border .2s;}
+.sw input:focus{border-color:var(--gl);}
+.si{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none;}
+.sr{background:#fff;border:2px solid var(--bo);border-radius:12px;max-height:220px;overflow-y:auto;margin-top:-7px;margin-bottom:10px;box-shadow:var(--sh);display:none;}
+.sr.vis{display:block;}
+.sri{padding:10px 14px;cursor:pointer;border-bottom:1px solid #f0f5f2;display:flex;align-items:center;gap:9px;transition:background .15s;}
+.sri:last-child{border-bottom:none;}
+.sri:hover{background:#f0faf5;}
+.av{width:33px;height:33px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gl));color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+/* MEMBER CARD */
+.mcw{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--sh);margin-bottom:15px;display:none;}
+.mcw.vis{display:block;animation:sup .3s ease;}
+@keyframes sup{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.mct{display:flex;align-items:center;gap:11px;margin-bottom:13px;}
+.avl{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gd),var(--gl));color:#fff;font-family:'Sora',sans-serif;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.mn2{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;}
+.mi{font-size:.7rem;color:var(--mu);}
+.bs{background:#f4faf7;border-radius:12px;padding:13px;margin-bottom:10px;}
+.bsh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.bst{font-weight:700;font-size:.86rem;}
+.bsr{font-size:.72rem;color:var(--mu);}
+.pmt{font-size:.68rem;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.pmc{display:flex;flex-wrap:wrap;gap:4px;}
+.pmch{background:#d4f0e3;color:#157a45;padding:3px 8px;border-radius:20px;font-size:.65rem;font-weight:700;}
+.nom{font-size:.75rem;color:var(--red);font-weight:600;}
+.dv{height:1px;background:#d8ecdf;margin:9px 0;}
+.sl{font-size:.68rem;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.mgr{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px;}
+.mch{padding:7px 2px;text-align:center;border-radius:8px;font-size:.69rem;font-weight:600;cursor:pointer;border:1.5px solid var(--bo);background:#fff;color:var(--mu);transition:all .15s;user-select:none;position:relative;}
+.mch.sel{background:var(--g);color:#fff;border-color:var(--g);}
+.mch.done{background:#d4f0e3;color:#157a45;border-color:#a8dfc4;cursor:pointer;font-weight:700;}
+.mch.done::after{content:'v';position:absolute;top:1px;right:3px;font-size:.56rem;}
+.rr{display:flex;gap:5px;align-items:center;margin-bottom:8px;flex-wrap:wrap;}
+.rr select{flex:1;min-width:90px;padding:7px 7px;border:1.5px solid var(--bo);border-radius:8px;font-size:.76rem;font-family:'DM Sans',sans-serif;background:#fff;color:var(--text);outline:none;}
+.ra{padding:7px 11px;background:var(--gd);color:#fff;border:none;border-radius:8px;font-size:.74rem;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;white-space:nowrap;}
+.fyb{width:100%;padding:8px;background:#fff3dc;color:#9a6200;border:1.5px solid #f5c048;border-radius:8px;font-size:.77rem;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;margin-bottom:8px;}
+.bt{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:10px 11px;margin-bottom:8px;border:1.5px solid var(--bo);}
+.btl{font-size:.77rem;color:var(--mu);}
+.bta{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;color:var(--g);}
+.cpb{width:100%;padding:11px;background:var(--g);color:#fff;border:none;border-radius:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:.86rem;cursor:pointer;transition:background .2s;}
+.cpb:disabled{background:#b0cfc0;cursor:not-allowed;}
+.clb{background:none;border:1px solid var(--bo);color:var(--mu);padding:7px 15px;border-radius:20px;font-size:.74rem;cursor:pointer;margin-top:7px;}
+.stit{font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:8px;color:var(--gd);}
+/* MEMBER LIST */
+.fr{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.fb{padding:5px 11px;border-radius:20px;border:1.5px solid var(--bo);background:#fff;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .15s;color:var(--mu);}
+.fb.active{background:var(--g);color:#fff;border-color:var(--g);}
+.ml{display:flex;flex-direction:column;gap:7px;}
+.mr{background:var(--card);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer;transition:all .15s;}
+.mr:hover{box-shadow:0 4px 16px rgba(26,122,74,.13);transform:translateY(-1px);}
+.mri{flex:1;}
+.mrn{font-weight:600;font-size:.86rem;}
+.bd{display:flex;gap:4px;margin-top:3px;align-items:center;}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.dot.paid{background:var(--gl);}
+.dot.part{background:var(--gold);}
+.dot.unp{background:#ddd;}
+.dl{font-size:.63rem;color:var(--mu);}
+/* ADMIN PANEL CARDS */
+.aw{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--sh);margin-bottom:15px;}
+.aw input,.aw select,.aw textarea{width:100%;padding:11px 12px;border:2px solid var(--bo);border-radius:10px;font-size:.87rem;font-family:'DM Sans',sans-serif;background:#f9fbfa;color:var(--text);outline:none;margin-bottom:9px;transition:border .2s;}
+.aw input:focus,.aw select:focus,.aw textarea:focus{border-color:var(--gl);background:#fff;}
+.aw textarea{min-height:90px;resize:vertical;}
+.abtn{width:100%;padding:12px;background:var(--g);color:#fff;border:none;border-radius:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;margin-bottom:6px;}
+.abtn:hover{background:var(--gl);}
+.abtn.gold{background:var(--gold);}
+.abtn.gold:hover{background:#d4920a;}
+.abtn.dim{background:var(--gd);}
+.info-box{background:#fff8e6;border-left:4px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:.76rem;color:#6b4c00;margin-bottom:11px;line-height:1.5;}
+/* OFFLINE */
+.or2{background:#fff;border:1.5px solid var(--bo);border-radius:10px;max-height:200px;overflow-y:auto;margin-bottom:8px;display:none;}
+.or2.vis{display:block;}
+.ori{padding:9px 13px;cursor:pointer;border-bottom:1px solid #f0f5f2;display:flex;align-items:center;gap:9px;transition:background .15s;}
+.ori:last-child{border-bottom:none;}
+.ori:hover{background:#f0faf5;}
+.smb{background:#e8f7ef;border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.smbi{flex:1;}
+.smbn{font-weight:700;font-size:.88rem;}
+.smbs{font-size:.71rem;color:var(--mu);}
+.smbx{background:none;border:none;color:var(--mu);font-size:1rem;cursor:pointer;padding:4px;}
+.obb{background:#f9fbfa;border:1.5px solid var(--bo);border-radius:10px;padding:11px;margin-bottom:9px;}
+.obbt{font-weight:700;font-size:.83rem;margin-bottom:7px;}
+.omg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px;}
+.omc{padding:6px 2px;text-align:center;border-radius:7px;font-size:.68rem;font-weight:600;cursor:pointer;border:1.5px solid var(--bo);background:#fff;color:var(--mu);transition:all .15s;user-select:none;position:relative;}
+.omc.osel{background:var(--gold);color:#fff;border-color:var(--gold);}
+.omc.odone{background:#d4f0e3;color:#157a45;border-color:#a8dfc4;cursor:default;}
+.omc.odone::after{content:'v';position:absolute;top:1px;right:3px;font-size:.55rem;}
+.ole{background:#fff8e6;border-left:4px solid var(--gold);border-radius:8px;padding:8px 11px;margin-bottom:6px;font-size:.78rem;}
+.obadge{display:inline-block;background:var(--gold);color:#fff;font-size:.6rem;font-weight:700;padding:1px 7px;border-radius:20px;margin-left:4px;}
+/* BULK */
+.butabs{display:flex;border:1.5px solid var(--bo);border-radius:10px;overflow:hidden;margin-bottom:13px;}
+.butab{flex:1;padding:9px 5px;text-align:center;font-size:.74rem;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer;background:#fff;color:var(--mu);border:none;}
+.butab.active{background:var(--g);color:#fff;}
+.budz{border:2.5px dashed var(--bo);border-radius:12px;padding:26px 14px;text-align:center;cursor:pointer;transition:all .2s;background:#f9fbfa;margin-bottom:10px;}
+.budz:hover{border-color:var(--gl);background:#f0faf5;}
+.bupv{background:#f4faf7;border-radius:10px;padding:11px 13px;margin-bottom:9px;display:none;}
+.bupvr{font-size:.76rem;padding:3px 0;border-bottom:1px solid #e0edea;}
+.bupvr:last-child{border-bottom:none;}
+/* ADMIN LOGIN */
+.admin-lock{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.admin-box{background:#fff;border-radius:20px;padding:26px 20px;width:100%;max-width:360px;box-shadow:0 16px 48px rgba(0,0,0,.25);animation:sup .3s ease;}
+.admin-logo{text-align:center;margin-bottom:16px;}
+.admin-logo div{font-size:2.2rem;margin-bottom:5px;}
+.admin-logo h2{font-family:'Sora',sans-serif;font-weight:800;font-size:1.05rem;color:var(--gd);}
+.admin-logo p{font-size:.76rem;color:var(--mu);margin-top:3px;}
+.afl{display:block;font-size:.73rem;font-weight:700;color:var(--gd);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;}
+.afi{width:100%;padding:11px 13px;border:2px solid var(--bo);border-radius:10px;font-size:.9rem;font-family:'DM Sans',sans-serif;background:#f9fbfa;color:var(--text);outline:none;margin-bottom:11px;transition:border .2s;}
+.afi:focus{border-color:var(--gl);}
+.alb{width:100%;padding:12px;background:var(--g);color:#fff;border:none;border-radius:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;margin-bottom:8px;}
+.alb:hover{background:var(--gl);}
+.acb{width:100%;padding:10px;background:none;border:1.5px solid var(--bo);border-radius:12px;font-family:'Sora',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;color:var(--mu);}
+.aerr{background:#ffeaea;color:var(--red);border-radius:8px;padding:9px 12px;font-size:.79rem;font-weight:600;margin-bottom:10px;display:none;text-align:center;}
+/* ADMIN MANAGE */
+.sa-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bo);}
+.sa-row:last-child{border-bottom:none;}
+.sa-name{font-weight:600;font-size:.86rem;}
+.sa-role{font-size:.7rem;color:var(--mu);}
+.sa-del{background:#ffeaea;color:var(--red);border:none;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;cursor:pointer;}
+/* MODAL */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:flex;align-items:flex-end;justify-content:center;}
+.msh{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:700px;max-height:80vh;display:flex;flex-direction:column;animation:sup .25s ease;}
+.mhd{padding:15px 17px 11px;border-bottom:1px solid var(--bo);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.mtit{font-family:'Sora',sans-serif;font-weight:800;font-size:.97rem;}
+.mcnt{font-size:.75rem;color:var(--mu);margin-top:2px;}
+.mclx{background:#f0f5f2;border:none;border-radius:50%;width:31px;height:31px;font-size:.95rem;cursor:pointer;}
+.mbd{overflow-y:auto;padding:12px 17px 6px;flex:1;}
+.mmr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f5f2;}
+.mmr:last-child{border-bottom:none;}
+.mft{padding:11px 17px 18px;flex-shrink:0;border-top:1px solid var(--bo);}
+.prbtn{width:100%;padding:12px;background:var(--gd);color:#fff;border:none;border-radius:12px;font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;cursor:pointer;}
+/* DONATION */
+.don-tab-wrap{background:linear-gradient(135deg,#7b2ff7,#a855f7);padding:3px;}
+.don-section{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sh);margin-bottom:15px;border-top:4px solid #a855f7;}
+.don-header{text-align:center;margin-bottom:18px;}
+.don-icon{font-size:2.4rem;margin-bottom:6px;}
+.don-title{font-family:'Sora',sans-serif;font-weight:800;font-size:1.1rem;color:#5b21b6;}
+.don-sub{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5;}
+.don-anon-badge{display:inline-block;background:#f3e8ff;color:#7c3aed;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:6px;letter-spacing:.5px;}
+.don-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.don-amt{padding:12px 6px;border-radius:10px;border:2px solid #e9d5ff;background:#faf5ff;text-align:center;cursor:pointer;transition:all .18s;font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;color:#6d28d9;}
+.don-amt:hover,.don-amt.sel{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.don-custom-wrap{position:relative;margin-bottom:14px;}
+.don-custom-wrap input{width:100%;padding:12px 14px 12px 28px;border:2px solid #e9d5ff;border-radius:11px;font-size:.95rem;font-family:'Sora',sans-serif;font-weight:700;background:#faf5ff;color:#5b21b6;outline:none;transition:border .2s;}
+.don-custom-wrap input:focus{border-color:#7c3aed;background:#fff;}
+.don-custom-prefix{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-weight:800;color:#7c3aed;font-size:.95rem;}
+.don-anon-note{background:#f3e8ff;border-radius:10px;padding:10px 13px;font-size:.76rem;color:#6d28d9;margin-bottom:14px;line-height:1.6;display:flex;gap:8px;align-items:flex-start;}
+.don-anon-note span{font-size:1.1rem;flex-shrink:0;}
+.don-btn{width:100%;padding:14px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:none;border-radius:13px;font-family:'Sora',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(124,58,237,.3);}
+.don-btn:hover:not(:disabled){background:linear-gradient(135deg,#6d28d9,#9333ea);transform:translateY(-1px);}
+.don-btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;}
+.don-total-card{background:linear-gradient(135deg,#5b21b6,#7c3aed);border-radius:14px;padding:16px;color:#fff;text-align:center;margin-bottom:14px;}
+.don-total-label{font-size:.75rem;opacity:.8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.don-total-amt{font-family:'Sora',sans-serif;font-weight:800;font-size:2rem;}
+.don-total-sub{font-size:.72rem;opacity:.75;margin-top:3px;}
+.don-log{margin-top:4px;}
+.don-log-title{font-family:'Sora',sans-serif;font-weight:700;font-size:.86rem;color:#5b21b6;margin-bottom:8px;}
+.don-entry{background:#faf5ff;border-left:3px solid #a855f7;border-radius:0 8px 8px 0;padding:9px 12px;margin-bottom:7px;}
+.don-entry-amt{font-family:'Sora',sans-serif;font-weight:800;font-size:.95rem;color:#6d28d9;}
+.don-entry-meta{font-size:.7rem;color:var(--muted);margin-top:2px;}
+.don-success{background:#f3e8ff;border-radius:12px;padding:18px;text-align:center;display:none;margin-bottom:14px;}
+.don-success-icon{font-size:2.5rem;margin-bottom:6px;}
+.don-success-msg{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;color:#5b21b6;}
+.don-success-sub{font-size:.78rem;color:var(--muted);margin-top:4px;}
+/* NEWS */
+.news-page{padding:0;}
+.news-post-card{background:#fff;border-radius:14px;padding:15px;box-shadow:var(--sh);margin-bottom:12px;border-left:4px solid var(--green);}
+.news-post-title{font-family:'Sora',sans-serif;font-weight:800;font-size:.97rem;color:var(--gd);margin-bottom:5px;}
+.news-post-body{font-size:.83rem;color:var(--text);line-height:1.6;margin-bottom:8px;}
+.news-post-meta{font-size:.69rem;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.news-post-badge{background:#e8f7ef;color:var(--green);font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:20px;}
+.news-compose{background:#fff;border-radius:14px;padding:15px;box-shadow:var(--sh);margin-bottom:14px;border-top:3px solid var(--gold);}
+.news-compose input,.news-compose textarea{width:100%;padding:10px 12px;border:2px solid var(--bo);border-radius:9px;font-size:.86rem;font-family:'DM Sans',sans-serif;background:#f9fbfa;color:var(--text);outline:none;margin-bottom:8px;}
+.news-compose textarea{min-height:90px;resize:vertical;}
+.news-compose input:focus,.news-compose textarea:focus{border-color:var(--gl);}
+.news-post-btn{width:100%;padding:11px;background:var(--green);color:#fff;border:none;border-radius:10px;font-family:'Sora',sans-serif;font-weight:700;font-size:.87rem;cursor:pointer;}
+.news-post-btn:hover{background:var(--gl);}
+.news-empty{text-align:center;color:var(--muted);padding:30px 0;font-size:.84rem;}
+.news-locked{background:#fff8e6;border-left:4px solid var(--gold);border-radius:10px;padding:13px;font-size:.8rem;color:#6b4c00;margin-bottom:13px;}
+/* MONTHLY REPORT */
+.rep-section{background:#fff;border-radius:14px;padding:15px;box-shadow:var(--sh);margin-bottom:12px;}
+.rep-month-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.rep-mtab{padding:6px 11px;border-radius:20px;border:1.5px solid var(--bo);background:#fff;font-size:.72rem;font-weight:700;cursor:pointer;color:var(--muted);transition:all .15s;font-family:'Sora',sans-serif;}
+.rep-mtab.active{background:var(--green);color:#fff;border-color:var(--green);}
+.rep-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;}
+.rep-stat{border-radius:12px;padding:13px 11px;text-align:center;}
+.rep-stat.nepa{background:linear-gradient(135deg,#1a7a4a,#26a86a);color:#fff;}
+.rep-stat.sec{background:linear-gradient(135deg,#0f5233,#1a7a4a);color:#fff;}
+.rep-stat-num{font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;}
+.rep-stat-lbl{font-size:.68rem;opacity:.85;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.rep-list-title{font-family:'Sora',sans-serif;font-weight:700;font-size:.84rem;color:var(--gd);margin-bottom:8px;margin-top:4px;}
+.rep-member-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f0f5f2;}
+.rep-member-row:last-child{border-bottom:none;}
+.rep-member-name{font-size:.84rem;font-weight:600;flex:1;}
+.rep-member-addr{font-size:.69rem;color:var(--muted);}
+.rep-tabs2{display:flex;border:1.5px solid var(--bo);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+.rep-tab2{flex:1;padding:9px 5px;text-align:center;font-size:.75rem;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer;background:#fff;color:var(--muted);border:none;transition:all .15s;}
+.rep-tab2.active{background:var(--green);color:#fff;}
+/* FIX MONTH CHIPS - allow selecting already-paid months with different style */
+.mch.done{background:#d4f0e3;color:#157a45;border-color:#a8dfc4;cursor:pointer;font-weight:700;}
+.mch.done:hover{background:#a8dfc4;}
+.mch.done.sel{background:#157a45;color:#fff;border-color:#157a45;}
+/* PRINT */
+@media print{
+  body *{visibility:hidden;}
+  #printArea,#printArea *{visibility:visible;}
+  #printArea{position:fixed;inset:0;background:#fff;padding:28px;font-family:Arial,sans-serif;}
+  .ph{text-align:center;margin-bottom:18px;}
+  .ph h2{font-size:1.2rem;font-weight:bold;}
+  .ph p{font-size:.8rem;color:#555;margin-top:3px;}
+  .pt{width:100%;border-collapse:collapse;margin-top:10px;}
+  .pt th{background:#0f5233;color:#fff;padding:8px 10px;text-align:left;font-size:.8rem;}
+  .pt td{padding:7px 10px;border-bottom:1px solid #ddd;font-size:.78rem;}
+  .pt tr:nth-child(even) td{background:#f5faf7;}
+  .pf{margin-top:12px;font-size:.7rem;color:#888;text-align:center;}
+}
+.page{display:none;}
+.page.active{display:block;}
+.es{text-align:center;color:var(--mu);font-size:.83rem;padding:26px 0;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:11px 20px;border-radius:50px;font-size:.82rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="hbadge">Okpu Orba</div>
+  <h1>Community Payment Tracker</h1>
+  <p>Transparency · Trust · Unity</p>
+  <div class="hsw">
+    <div class="hsl">Find yourself &amp; make payment</div>
+    <input type="text" id="hsi" placeholder="Type your name here..." oninput="onHS()" autocomplete="off">
+    <span class="hsi">Search</span>
+    <div class="hsr" id="hsr"></div>
+  </div>
+</header>
+
+<div id="adminBar" class="admin-bar" style="display:none">
+  <div class="admin-bar-name" id="adminBarName">Admin</div>
+  <button class="admin-logout" onclick="doLogout()">Logout</button>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="swTab('home',this)">🏠 Home</button>
+  <button class="tab-btn" onclick="swTab('members',this)">👥 Members</button>
+  <button class="tab-btn" onclick="swTab('news',this)">📰 News</button>
+  <button class="tab-btn" onclick="swTab('donate',this)">💜 Donate</button>
+  <button class="tab-btn" onclick="reqAdmin(this)">📵 Admin</button>
+</div>
+
+<main>
+  <div class="page active" id="page-home">
+    <div id="sumSec"></div>
+    <div class="sw">
+      <input type="text" id="si" placeholder="Type your name to find yourself..." oninput="onS()" autocomplete="off">
+      <span class="si">S</span>
+    </div>
+    <div class="sr" id="sr"></div>
+    <div class="mcw" id="mcw">
+      <div class="mct">
+        <div class="avl" id="cav"></div>
+        <div><div class="mn2" id="cnm"></div><div class="mi" id="cid"></div></div>
+      </div>
+      <div id="cbills"></div>
+      <button class="clb" onclick="closeCard()">Close</button>
+    </div>
+    <div id="newsPreview"></div>
+    <div class="stit">Recent Payments</div>
+    <div class="ml" id="recList"></div>
+
+```
+<!-- MONTHLY REPORT SECTION - bottom of home page -->
+<div style="margin-top:18px;">
+  <div class="stit">📊 Monthly Payment Report</div>
+  <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px;">Select a month to see who paid and total count.</div>
+  <div class="rep-tabs2">
+    <button class="rep-tab2 active" onclick="repSwitch('nepa',this)">⚡ NEPA Bill</button>
+    <button class="rep-tab2" onclick="repSwitch('sec',this)">🔒 Security Levy</button>
+  </div>
+  <div class="rep-month-tabs" id="repMonthTabs"></div>
+  <div class="rep-stat-grid" id="repStats"></div>
+  <div id="repList"></div>
+</div>
+```
+
+  </div>
+
+  <div class="page" id="page-members">
+    <div class="fr">
+      <button class="fb active" onclick="filM('all',this)">All</button>
+      <button class="fb" onclick="filM('nu',this)">NEPA Owing</button>
+      <button class="fb" onclick="filM('su',this)">Security Owing</button>
+      <button class="fb" onclick="filM('fp',this)">Fully Paid</button>
+    </div>
+    <div class="stit">All Community Members</div>
+    <div class="ml" id="mlist"></div>
+  </div>
+
+  <!-- NEWS PAGE -->
+
+  <div class="page" id="page-news">
+    <div id="newsCompose"></div>
+    <div class="stit">📰 Community News & Announcements</div>
+    <div id="newsFeed"></div>
+  </div>
+
+  <!-- DONATE PAGE -->
+
+  <div class="page" id="page-donate">
+    <div class="don-section">
+      <div class="don-header">
+        <div class="don-icon">💜</div>
+        <div class="don-title">Free-Will Community Donation</div>
+        <div class="don-sub">Give freely to support Okpu Orba community.<br>Every contribution makes a difference.</div>
+        <div class="don-anon-badge">🔒 100% Anonymous — No name recorded</div>
+      </div>
+      <div class="don-total-card">
+        <div class="don-total-label">Total Donations Raised</div>
+        <div class="don-total-amt" id="donTotalAmt">₦0</div>
+        <div class="don-total-sub" id="donTotalCount">0 anonymous donations</div>
+      </div>
+      <div class="don-success" id="donSuccess">
+        <div class="don-success-icon">🙏</div>
+        <div class="don-success-msg">Thank you for your generous donation!</div>
+        <div class="don-success-sub">Your contribution has been recorded anonymously.<br>Okpu Orba community appreciates you.</div>
+      </div>
+      <div class="don-anon-note">
+        <span>🔒</span>
+        <div>Your identity is <strong>completely hidden</strong>. No name, no phone number — only the amount is recorded. Nobody will ever know who donated.</div>
+      </div>
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:.8rem;color:#5b21b6;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">Choose an amount:</div>
+      <div class="don-amounts">
+        <div class="don-amt" onclick="selAmt(500,this)">₦500</div>
+        <div class="don-amt" onclick="selAmt(1000,this)">₦1,000</div>
+        <div class="don-amt" onclick="selAmt(2000,this)">₦2,000</div>
+        <div class="don-amt" onclick="selAmt(5000,this)">₦5,000</div>
+        <div class="don-amt" onclick="selAmt(10000,this)">₦10,000</div>
+        <div class="don-amt" onclick="selAmt(0,this)">Custom</div>
+      </div>
+      <div class="don-custom-wrap">
+        <span class="don-custom-prefix">₦</span>
+        <input type="number" id="donAmt" placeholder="Enter amount" min="1" oninput="onDonInput()" inputmode="numeric">
+      </div>
+      <button class="don-btn" id="donBtn" onclick="submitDon()" disabled>💜 Donate Anonymously</button>
+      <div class="don-log" id="donLog"></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-admin">
+    <div class="aw" id="saPanel" style="display:none"></div>
+
+```
+<!-- OFFLINE PAYMENT -->
+<div class="aw">
+  <div class="stit">Record Offline Payment (Cash)</div>
+  <div class="info-box">For elders without smartphones — search their name, pick months they paid cash, then tap Record.</div>
+  <input type="text" id="ofSI" placeholder="Search member name..." oninput="onOfS()" autocomplete="off" style="width:100%;padding:11px 12px;border:2px solid var(--bo);border-radius:10px;font-size:.87rem;font-family:'DM Sans',sans-serif;background:#f9fbfa;color:var(--text);outline:none;margin-bottom:8px;">
+  <div class="or2" id="ofR"></div>
+  <div id="ofSelBox"></div>
+  <div class="obb" id="ofNB" style="display:none">
+    <div class="obbt">NEPA Bill — Select months paid in cash:</div>
+    <button class="fyb" onclick="ofFY('n')">Select All Remaining Months</button>
+    <div class="omg" id="ofNG"></div>
+  </div>
+  <div class="obb" id="ofSB" style="display:none">
+    <div class="obbt">Security Levy — Select months paid in cash:</div>
+    <button class="fyb" onclick="ofFY('s')">Select All Remaining Months</button>
+    <div class="omg" id="ofSG"></div>
+  </div>
+  <button class="abtn gold" id="ofSub" onclick="recOffline()" disabled>Record Offline Payment</button>
+  <div id="ofLog" style="margin-top:12px"></div>
+</div>
+
+<!-- BULK UPLOAD -->
+<div class="aw">
+  <div class="stit">Bulk Upload — Add Many Names</div>
+  <div class="info-box">Upload Excel/CSV or paste names. One name per line. Fastest way to add thousands of members.</div>
+  <div class="butabs">
+    <button class="butab active" onclick="swBT('f',this)">Upload Excel/CSV</button>
+    <button class="butab" onclick="swBT('p',this)">Paste Names</button>
+  </div>
+  <div id="buFS">
+    <div class="budz" onclick="document.getElementById('buFI').click()">
+      <div style="font-size:1.8rem;margin-bottom:6px">File</div>
+      <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:.88rem;color:var(--gd)">Tap to choose file</div>
+      <div style="font-size:.73rem;color:var(--mu);margin-top:3px">Accepts .xlsx or .csv — Column A: Name, Column B: Address</div>
+    </div>
+    <input type="file" id="buFI" style="display:none" accept=".csv,.xlsx,.xls" onchange="buFile(this.files[0])">
+    <button class="abtn dim" onclick="buTemplate()">Download Sample CSV Template</button>
+  </div>
+  <div id="buPS" style="display:none">
+    <textarea id="buPA" class="bupa" style="width:100%;min-height:100px;padding:10px 12px;border:2px solid var(--bo);border-radius:10px;font-size:.82rem;font-family:'DM Sans',sans-serif;background:#f9fbfa;outline:none;resize:vertical;margin-bottom:8px;" placeholder="Paste names here, one per line:
+```
+
+Emeka Okonkwo
+Ngozi Adaeze
+Chukwu Nwosu”></textarea>
+<button class="abtn dim" onclick="buPaste()">Preview These Names</button>
+</div>
+<div class="bupv" id="buPV">
+<div style="font-weight:700;font-size:.82rem;margin-bottom:5px;color:var(--gd)" id="buPVT"></div>
+<div style="max-height:150px;overflow-y:auto" id="buPVL"></div>
+<div style="font-size:.71rem;color:var(--mu);margin-top:3px" id="buMore"></div>
+</div>
+<button class="abtn" id="buCB" onclick="buConfirm()" style="display:none">Add All Members to Platform</button>
+</div>
+
+```
+<!-- ADD SINGLE -->
+<div class="aw">
+  <div class="stit">Register Single Member</div>
+  <input type="text" id="newN" placeholder="Full Name">
+  <input type="text" id="newA" placeholder="House / Address (optional)">
+  <button class="abtn" onclick="addOne()">Register Member</button>
+</div>
+
+<!-- RATES -->
+<div class="aw">
+  <div class="stit">Monthly Bill Rates</div>
+  <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bo);">
+    <span style="font-size:.85rem;font-weight:600;">NEPA Bill (per month)</span>
+    <span style="font-family:'Sora',sans-serif;font-weight:800;color:var(--g);">N2,000</span>
+  </div>
+  <div style="display:flex;justify-content:space-between;padding:8px 0;">
+    <span style="font-size:.85rem;font-weight:600;">Security Levy (per month)</span>
+    <span style="font-family:'Sora',sans-serif;font-weight:800;color:var(--g);">N1,500</span>
+  </div>
+</div>
+```
+
+  </div>
+</main>
+
+<!-- ADMIN LOGIN -->
+
+<div class="admin-lock" id="adminLock" style="display:none">
+  <div class="admin-box">
+    <div class="admin-logo">
+      <div>Lock</div>
+      <h2>Admin Login</h2>
+      <p>Okpu Orba Community — Authorised Access Only</p>
+    </div>
+    <div class="aerr" id="aerr">Incorrect email or password. Try again.</div>
+    <label class="afl">Email Address</label>
+    <input class="afi" type="email" id="aEmail" placeholder="Your admin email" autocomplete="off">
+    <label class="afl">Password</label>
+    <input class="afi" type="password" id="aPass" placeholder="Your password">
+    <div style="font-size:.72rem;color:var(--mu);margin-bottom:12px;line-height:1.5;">
+      Forgot password? Contact your <strong>Super Admin</strong> to reset it.
+    </div>
+    <button class="alb" onclick="doLogin()">Login to Admin Panel</button>
+    <button class="acb" onclick="cancelLogin()">Cancel — Go Back</button>
+  </div>
+</div>
+
+<div id="printArea" style="display:none"></div>
+<div class="toast" id="tst"></div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+try {
+
+
+var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var NR=2000,SR=1500,KEY='okpu_v5',AKEY='okpu_admins_v2';
+var DEF=[
+  {id:'M001',name:'Adeyemi Bello',    addr:'No.1 Palm Street',nm:[0,1,2],sm:[0,1]},
+  {id:'M002',name:'Fatimah Adesola',  addr:'No.3 River Road', nm:[0,1,2,3,4,5,6,7,8,9,10,11],sm:[0,1,2,3,4,5,6,7,8,9,10,11]},
+  {id:'M003',name:'Chukwuemeka Obi',  addr:'No.7 Central Ave',nm:[0,1,2,3],sm:[]},
+  {id:'M004',name:'Amina Garba',      addr:'Block B Unit 2',  nm:[],sm:[0,1,2]},
+  {id:'M005',name:'Taiwo Olawale',    addr:'No.12 Market Ln', nm:[],sm:[]},
+  {id:'M006',name:'Blessing Nwosu',   addr:'House 5 East End',nm:[0,1,2,3,4],sm:[0,1,2,3,4]}
+,
+  {id:'M0007',name:'Asogwa Ekene',addr:'',nm:[],sm:[]},
+  {id:'M0008',name:'Odo Chibuzo',addr:'',nm:[],sm:[]},
+  {id:'M0009',name:'Ugwuanyi Ogechukwu',addr:'',nm:[],sm:[]},
+  {id:'M0010',name:'Christian Ejiofor Ugwueze',addr:'',nm:[],sm:[]},
+  {id:'M0011',name:'Eze Benjamin C.',addr:'',nm:[],sm:[]},
+  {id:'M0012',name:'Barr. Peter Mba',addr:'',nm:[],sm:[]},
+  {id:'M0013',name:'Mba Amos Freedom',addr:'',nm:[],sm:[]},
+  {id:'M0014',name:'Ugwuaba Stephen Osita',addr:'',nm:[],sm:[]},
+  {id:'M0015',name:'Abonyi Kenneth O.',addr:'',nm:[],sm:[]},
+  {id:'M0016',name:'Dr. Valentine Ogochukwu Ogbu',addr:'',nm:[],sm:[]},
+  {id:'M0017',name:'Rev. Engr. Ejike Asogwa',addr:'',nm:[],sm:[]},
+  {id:'M0018',name:'Emeka Eze (Protocol)',addr:'',nm:[],sm:[]},
+  {id:'M0019',name:'Ojobor Christian',addr:'',nm:[],sm:[]},
+  {id:'M0020',name:'Odo Amos Nwabueze (Emeodi)',addr:'',nm:[],sm:[]},
+  {id:'M0021',name:'Mbaeze Ikenna',addr:'',nm:[],sm:[]},
+  {id:'M0022',name:'Abonyi Christian Adimoramma',addr:'',nm:[],sm:[]},
+  {id:'M0023',name:'Odo Ugochukwu (FineBoy)',addr:'',nm:[],sm:[]},
+  {id:'M0024',name:'Asogwa Chijioke',addr:'',nm:[],sm:[]},
+  {id:'M0025',name:'Ndubuisi Asogwa',addr:'',nm:[],sm:[]},
+  {id:'M0026',name:'Odoh Daniel Chukwuemeka',addr:'',nm:[],sm:[]},
+  {id:'M0027',name:'Dr. Frank Chukwuemeka Odo',addr:'',nm:[],sm:[]},
+  {id:'M0028',name:'Mkpozi Chidi',addr:'',nm:[],sm:[]},
+  {id:'M0029',name:'Okolie Samson',addr:'',nm:[],sm:[]},
+  {id:'M0030',name:'Ekwueme Jude',addr:'',nm:[],sm:[]},
+  {id:'M0031',name:'Ezeumuokorobia',addr:'',nm:[],sm:[]},
+  {id:'M0032',name:'Ugwuoke Okwudili',addr:'',nm:[],sm:[]},
+  {id:'M0033',name:'Ugwu Sunday',addr:'',nm:[],sm:[]},
+  {id:'M0034',name:'Agbo Uchenna (Urchman)',addr:'',nm:[],sm:[]},
+  {id:'M0035',name:'Ekwueme Fimba',addr:'',nm:[],sm:[]},
+  {id:'M0036',name:'Nnadi Sopulu',addr:'',nm:[],sm:[]},
+  {id:'M0037',name:'Ugwu Kingsley',addr:'',nm:[],sm:[]},
+  {id:'M0038',name:'Odoh Desmond Iyke',addr:'',nm:[],sm:[]},
+  {id:'M0039',name:'Odoh Chidi',addr:'',nm:[],sm:[]},
+  {id:'M0040',name:'Asogwa Victor',addr:'',nm:[],sm:[]},
+  {id:'M0041',name:'Ezugwu Sunday',addr:'',nm:[],sm:[]},
+  {id:'M0042',name:'Chinedu',addr:'',nm:[],sm:[]},
+  {id:'M0043',name:'Onu Chukwuebuka',addr:'',nm:[],sm:[]},
+  {id:'M0044',name:'Ogbu Casmir Chika',addr:'',nm:[],sm:[]},
+  {id:'M0045',name:'Eze Udoka',addr:'',nm:[],sm:[]},
+  {id:'M0046',name:'Odumba',addr:'',nm:[],sm:[]},
+  {id:'M0047',name:'Elochukwu James Okwor',addr:'',nm:[],sm:[]},
+  {id:'M0048',name:'Ebuka Franklin Okwor',addr:'',nm:[],sm:[]},
+  {id:'M0049',name:'Ugwu Friday Amaechi',addr:'',nm:[],sm:[]},
+  {id:'M0050',name:'Obeta Remigius (Onwa)',addr:'',nm:[],sm:[]},
+  {id:'M0051',name:'Eze Kingsley Ejike (Ololoeze)',addr:'',nm:[],sm:[]},
+  {id:'M0052',name:'Nwodo Chidera',addr:'',nm:[],sm:[]},
+  {id:'M0053',name:'Nnadi Romanus',addr:'',nm:[],sm:[]},
+  {id:'M0054',name:'Eze Chinedu (Pope)',addr:'',nm:[],sm:[]},
+  {id:'M0055',name:'Ezugwu Abel Chinonso',addr:'',nm:[],sm:[]},
+  {id:'M0056',name:'Eneje Kelechi',addr:'',nm:[],sm:[]},
+  {id:'M0057',name:'Ugwuagbo Kenneth',addr:'',nm:[],sm:[]}];
+var DEF_ADMINS=[
+  {name:'Super Admin',email:'admin@okpuorba.com',password:'OkpuOrba2024!',role:'super'}
+];
+
+function ld(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return{members:DEF.map(function(m){return JSON.parse(JSON.stringify(m));}),nid:58,offLog:[]};}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function ldA(){try{var r=localStorage.getItem(AKEY);if(r)return JSON.parse(r);}catch(e){}return DEF_ADMINS.map(function(a){return JSON.parse(JSON.stringify(a));});}
+function svA(){try{localStorage.setItem(AKEY,JSON.stringify(admins));}catch(e){}}
+
+var state=ld(), admins=ldA();
+var curAdmin=null, pendAdminBtn=null, curFil='all';
+var nSel=[],sSel=[],ofId=null,ofNS=[],ofSS=[],buPend=[];
+
+function ini(n){var w=n.split(' ');return((w[0]||'')[0]||'').toUpperCase()+((w[1]||'')[0]||'').toUpperCase();}
+function fmt(n){return Number(n).toLocaleString();}
+function toast(m){var e=document.getElementById('tst');e.textContent=m;e.classList.add('show');setTimeout(function(){e.classList.remove('show');},2800);}
+function dc(a){return !a.length?'unp':a.length===12?'paid':'part';}
+function uniq(a){var r=[];a.forEach(function(v){if(r.indexOf(v)===-1)r.push(v);});return r;}
+
+// ── TABS ──
+function swTab(t,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('page-'+t).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(t==='home')renderHome();
+  if(t==='members')renderML('all');
+  if(t==='donate')renderDonate();
+  if(t==='news')renderNews();
+  if(t==='admin'){renderSAPanel();renderOfLog();}
+}
+
+// ── SUMMARY ──
+function renderSum(){
+  var m=state.members,tot=m.length;
+  var np=m.filter(function(x){return x.nm.length>0;}).length;
+  var sp=m.filter(function(x){return x.sm.length>0;}).length;
+  var nP=tot?Math.round(np/tot*100):0,sP=tot?Math.round(sp/tot*100):0;
+  var h='<div class="sg">';
+  h+='<div class="sc" onclick="showModal(\'np\')">';
+  h+='<div class="scl">NEPA Paid</div><div class="scv">'+np+'</div>';
+  h+='<div class="scs">of '+tot+' members</div>';
+  h+='<div class="pbw"><div class="pb" style="width:'+nP+'%"></div></div>';
+  h+='<div class="pbl">'+nP+'% paid</div>';
+  h+='<div class="tap">Tap to see names</div></div>';
+  h+='<div class="sc red" onclick="showModal(\'nu\')">';
+  h+='<div class="scl">NEPA Unpaid</div><div class="scv">'+(tot-np)+'</div>';
+  h+='<div class="scs">not paid yet</div>';
+  h+='<div class="tap">Tap to see and print</div></div>';
+  h+='<div class="sc" onclick="showModal(\'sp\')">';
+  h+='<div class="scl">Security Paid</div><div class="scv">'+sp+'</div>';
+  h+='<div class="scs">of '+tot+' members</div>';
+  h+='<div class="pbw"><div class="pb" style="width:'+sP+'%"></div></div>';
+  h+='<div class="pbl">'+sP+'% paid</div>';
+  h+='<div class="tap">Tap to see names</div></div>';
+  h+='<div class="sc red" onclick="showModal(\'su\')">';
+  h+='<div class="scl">Security Unpaid</div><div class="scv">'+(tot-sp)+'</div>';
+  h+='<div class="scs">not paid yet</div>';
+  h+='<div class="tap">Tap to see and print</div></div>';
+  h+='</div>';
+  document.getElementById('sumSec').innerHTML=h;
+}
+
+// ── MODAL ──
+function showModal(type){
+  var m=state.members,list,title,isUp=false;
+  if(type==='np'){list=m.filter(function(x){return x.nm.length>0;});title='NEPA Bill - Paid Members';}
+  else if(type==='nu'){list=m.filter(function(x){return x.nm.length===0;});title='NEPA Bill - Unpaid Members';isUp=true;}
+  else if(type==='sp'){list=m.filter(function(x){return x.sm.length>0;});title='Security - Paid Members';}
+  else{list=m.filter(function(x){return x.sm.length===0;});title='Security - Unpaid Members';isUp=true;}
+  var rows='';
+  for(var i=0;i<list.length;i++){
+    var mb=list[i];var mths=type==='np'||type==='nu'?mb.nm:mb.sm;
+    rows+='<div class="mmr"><div style="font-size:.7rem;color:var(--mu);font-weight:700;width:20px">'+(i+1)+'</div>';
+    rows+='<div class="av" style="width:31px;height:31px;font-size:.73rem">'+ini(mb.name)+'</div>';
+    rows+='<div style="flex:1"><div style="font-weight:600;font-size:.87rem">'+mb.name+'</div>';
+    rows+='<div style="font-size:.7rem;color:var(--mu)">'+(mb.addr||'')+'</div></div>';
+    if(!isUp)rows+='<div style="font-size:.7rem;color:var(--g);font-weight:700">'+mths.length+'/12</div>';
+    rows+='</div>';
+  }
+  if(!list.length)rows='<div class="es">No members in this category</div>';
+  var prRows='';
+  for(var j=0;j<list.length;j++){
+    var mb2=list[j];var mths2=type==='np'||type==='nu'?mb2.nm:mb2.sm;
+    prRows+='<tr><td>'+(j+1)+'</td><td>'+mb2.name+'</td><td>'+(mb2.addr||'')+'</td>'+(isUp?'':'<td>'+mths2.length+'/12</td>')+'</tr>';
+  }
+  var prH=isUp?'<th>#</th><th>Name</th><th>Address</th>':'<th>#</th><th>Name</th><th>Address</th><th>Months Paid</th>';
+  document.getElementById('printArea').innerHTML='<div class="ph"><h2>Okpu Orba  -  '+title+'</h2><p>'+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' | Total: '+list.length+' member(s)</p></div><table class="pt"><thead><tr>'+prH+'</tr></thead><tbody>'+prRows+'</tbody></table><div class="pf">Okpu Orba Community Payment Tracker</div>';
+  var mo=document.createElement('div');
+  mo.className='mov';mo.id='sumModal';
+  mo.onclick=function(e){if(e.target===mo)closeModal();};
+  var ms=document.createElement('div');ms.className='msh';ms.onclick=function(e){e.stopPropagation();};
+  var mh=document.createElement('div');mh.className='mhd';
+  mh.innerHTML='<div><div class="mtit">'+title+'</div><div class="mcnt">'+list.length+' member(s)</div></div>';
+  var xb=document.createElement('button');xb.className='mclx';xb.textContent='X';xb.onclick=closeModal;
+  mh.appendChild(xb);
+  var mbd=document.createElement('div');mbd.className='mbd';mbd.innerHTML=rows;
+  var mft=document.createElement('div');mft.className='mft';
+  var pb=document.createElement('button');pb.className='prbtn';pb.textContent='Print This List';pb.onclick=doPrint;
+  mft.appendChild(pb);
+  ms.appendChild(mh);ms.appendChild(mbd);ms.appendChild(mft);
+  mo.appendChild(ms);document.body.appendChild(mo);
+}
+function closeModal(){var m=document.getElementById('sumModal');if(m)m.remove();}
+function doPrint(){var pa=document.getElementById('printArea');pa.style.display='block';window.print();pa.style.display='none';}
+
+// ── RECENT ──
+function renderRec(){
+  var paid=state.members.filter(function(m){return m.nm.length||m.sm.length;}).slice(-5).reverse();
+  var el=document.getElementById('recList');
+  if(!paid.length){el.innerHTML='<div class="es">No payments recorded yet</div>';return;}
+  var h='';
+  paid.forEach(function(m){
+    h+='<div class="mr" onclick="openCard(\''+m.id+'\')">';
+    h+='<div class="av">'+ini(m.name)+'</div>';
+    h+='<div class="mri"><div class="mrn">'+m.name+'</div>';
+    h+='<div class="bd"><span class="dot '+dc(m.nm)+'"></span><span class="dl">NEPA '+m.nm.length+'/12</span> <span class="dot '+dc(m.sm)+'"></span><span class="dl">Security '+m.sm.length+'/12</span></div></div>';
+    h+='</div>';
+  });
+  el.innerHTML=h;
+}
+
+function renderHome(){renderSum();renderRec();renderNewsPreview();setTimeout(function(){renderReportMonths();renderReport();},50);closeCard();document.getElementById('si').value='';document.getElementById('sr').classList.remove('vis');}
+
+// ── SEARCH ──
+function onS(){
+  var q=document.getElementById('si').value.trim().toLowerCase();
+  var el=document.getElementById('sr');
+  if(!q){el.classList.remove('vis');return;}
+  var ms=state.members.filter(function(m){return m.name.toLowerCase().indexOf(q)>-1;});
+  if(!ms.length){el.innerHTML='<div style="padding:12px;color:var(--mu);font-size:.83rem">No member found</div>';el.classList.add('vis');return;}
+  var h='';
+  ms.slice(0,8).forEach(function(m){
+    h+='<div class="sri" onclick="openCard(\''+m.id+'\')">';
+    h+='<div class="av">'+ini(m.name)+'</div>';
+    h+='<div><div style="font-weight:600;font-size:.86rem">'+m.name+'</div>';
+    h+='<div style="font-size:.7rem;color:var(--mu)">NEPA: '+m.nm.length+'/12 | Security: '+m.sm.length+'/12</div></div></div>';
+  });
+  el.innerHTML=h;el.classList.add('vis');
+}
+function onHS(){
+  var q=document.getElementById('hsi').value.trim().toLowerCase();
+  var el=document.getElementById('hsr');
+  if(!q){el.classList.remove('vis');return;}
+  var ms=state.members.filter(function(m){return m.name.toLowerCase().indexOf(q)>-1;});
+  if(!ms.length){el.innerHTML='<div style="padding:12px;color:var(--mu);font-size:.83rem">No member found</div>';el.classList.add('vis');return;}
+  var h='';
+  ms.slice(0,8).forEach(function(m){
+    h+='<div class="hsri" onclick="hsPick(\''+m.id+'\')">';
+    h+='<div class="av">'+ini(m.name)+'</div>';
+    h+='<div><div style="font-weight:600;font-size:.86rem">'+m.name+'</div>';
+    h+='<div style="font-size:.7rem;color:var(--mu)">NEPA: '+m.nm.length+'/12 | Security: '+m.sm.length+'/12</div></div></div>';
+  });
+  el.innerHTML=h;el.classList.add('vis');
+}
+function hsPick(id){
+  document.getElementById('hsr').classList.remove('vis');
+  document.getElementById('hsi').value='';
+  swTab('home',document.querySelector('.tab-btn'));
+  setTimeout(function(){openCard(id);},80);
+}
+document.addEventListener('click',function(e){
+  var w=document.querySelector('.hsw');
+  if(w&&!w.contains(e.target)){var el=document.getElementById('hsr');if(el)el.classList.remove('vis');}
+});
+
+// ── MEMBER CARD ──
+function openCard(id){
+  var m=state.members.find(function(x){return x.id===id;});if(!m)return;
+  window._curId=id;nSel=[];sSel=[];
+  document.getElementById('sr').classList.remove('vis');
+  document.getElementById('cav').textContent=ini(m.name);
+  document.getElementById('cnm').textContent=m.name;
+  document.getElementById('cid').textContent=(m.addr||'')+' | ID:'+m.id;
+  renderCardBills(m);
+  document.getElementById('mcw').classList.add('vis');
+  document.getElementById('mcw').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderCardBills(m){document.getElementById('cbills').innerHTML=bSec('n','NEPA Bill',NR,m.nm)+bSec('s','Security Levy',SR,m.sm);}
+function bSec(t,title,rate,paid){
+  var unpd=[];for(var i=0;i<12;i++){if(paid.indexOf(i)===-1)unpd.push(i);}
+  var h='<div class="bs"><div class="bsh"><div class="bst">'+title+'</div><div class="bsr">N'+fmt(rate)+'/month</div></div>';
+  h+='<div class="pmt">Months Paid ('+paid.length+'/12)</div><div class="pmc">';
+  if(paid.length){for(var p=0;p<paid.length;p++)h+='<span class="pmch">'+MO[paid[p]].slice(0,3)+'</span>';}
+  else h+='<span class="nom">None yet</span>';
+  h+='</div>';
+  if(!unpd.length){h+='<div style="text-align:center;color:var(--g);font-weight:700;font-size:.83rem;margin-top:9px">Fully Paid for the Year!</div>';}
+  else{
+    h+='<div class="dv"></div><div class="sl">Select months to pay:</div>';
+    h+='<button class="fyb" onclick="fy(\''+t+'\')">Select Full Year (All Remaining)</button>';
+    h+='<div class="sl">Or select a range:</div><div class="rr"><select id="'+t+'-fr">';
+    for(var ri=0;ri<unpd.length;ri++)h+='<option value="'+unpd[ri]+'">'+MO[unpd[ri]]+'</option>';
+    h+='</select><span style="font-size:.74rem;color:var(--mu)">to</span><select id="'+t+'-to">';
+    for(var ri2=0;ri2<unpd.length;ri2++)h+='<option value="'+unpd[ri2]+'">'+MO[unpd[ri2]]+'</option>';
+    h+='</select><button class="ra" onclick="apR(\''+t+'\')">Apply</button></div>';
+    h+='<div class="sl">Or pick individual months:</div><div class="mgr">';
+    for(var mi=0;mi<12;mi++){
+      if(paid.indexOf(mi)>-1)h+='<div class="mch done" id="'+t+'-c'+mi+'" onclick="togM(\''+t+'\','+mi+')">'+MO[mi].slice(0,3)+'</div>';
+      else h+='<div class="mch" id="'+t+'-c'+mi+'" onclick="togM(\''+t+'\','+mi+')">'+MO[mi].slice(0,3)+'</div>';
+    }
+    h+='</div><div class="bt"><div class="btl">Selected: <b id="'+t+'-cnt">0</b> month(s)</div><div class="bta">N<span id="'+t+'-tot">0</span></div></div>';
+    h+='<button class="cpb" id="'+t+'-pb" onclick="confPay(\''+t+'\')" disabled>Confirm Payment</button>';
+  }
+  h+='</div>';return h;
+}
+function togM(t,i){var a=t==='n'?nSel:sSel;var p=a.indexOf(i);if(p>-1)a.splice(p,1);else a.push(i);synCh(t);synTot(t);}
+function synCh(t){
+  var a=t==='n'?nSel:sSel;
+  var m=state.members.find(function(x){return x.id===window._curId;});
+  var paid=t==='n'?m.nm:m.sm;
+  for(var i=0;i<12;i++){if(paid.indexOf(i)>-1)continue;var c=document.getElementById(t+'-c'+i);if(c)c.classList.toggle('sel',a.indexOf(i)>-1);}
+}
+function synTot(t){
+  var a=t==='n'?nSel:sSel;var rate=t==='n'?NR:SR;
+  var ce=document.getElementById(t+'-cnt');var te=document.getElementById(t+'-tot');var pb=document.getElementById(t+'-pb');
+  if(ce)ce.textContent=a.length;if(te)te.textContent=fmt(a.length*rate);if(pb)pb.disabled=!a.length;
+}
+function fy(t){
+  var m=state.members.find(function(x){return x.id===window._curId;});
+  var paid=t==='n'?m.nm:m.sm;var u=[];
+  for(var i=0;i<12;i++){if(paid.indexOf(i)===-1)u.push(i);}
+  if(t==='n')nSel=u.slice();else sSel=u.slice();
+  synCh(t);synTot(t);
+}
+function apR(t){
+  var f=parseInt(document.getElementById(t+'-fr').value);
+  var to=parseInt(document.getElementById(t+'-to').value);
+  if(f>to){toast('From must be before To');return;}
+  var m=state.members.find(function(x){return x.id===window._curId;});
+  var paid=t==='n'?m.nm:m.sm;var rng=[];
+  for(var i=f;i<=to;i++){if(paid.indexOf(i)===-1)rng.push(i);}
+  if(t==='n')nSel=uniq(nSel.concat(rng));else sSel=uniq(sSel.concat(rng));
+  synCh(t);synTot(t);
+}
+function confPay(t){
+  var m=state.members.find(function(x){return x.id===window._curId;});if(!m)return;
+  var a=t==='n'?nSel:sSel;var rate=t==='n'?NR:SR;var lbl=t==='n'?'NEPA':'Security';
+  if(!a.length)return;
+  var dest=t==='n'?m.nm:m.sm;
+  a.forEach(function(i){if(dest.indexOf(i)===-1)dest.push(i);});
+  dest.sort(function(a,b){return a-b;});
+  var tot=a.length*rate;var names=a.map(function(i){return MO[i].slice(0,3);}).join(', ');
+  sv();if(t==='n')nSel=[];else sSel=[];
+  toast(lbl+' paid for '+names+'  -  N'+fmt(tot));
+  openCard(m.id);renderSum();renderRec();renderML(curFil);
+}
+function closeCard(){document.getElementById('mcw').classList.remove('vis');window._curId=null;nSel=[];sSel=[];}
+
+// ── MEMBERS LIST ──
+function filM(f,btn){curFil=f;document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');renderML(f);}
+function renderML(f){
+  var list=state.members.slice();
+  if(f==='nu')list=list.filter(function(m){return m.nm.length<12;});
+  else if(f==='su')list=list.filter(function(m){return m.sm.length<12;});
+  else if(f==='fp')list=list.filter(function(m){return m.nm.length===12&&m.sm.length===12;});
+  var el=document.getElementById('mlist');
+  if(!list.length){el.innerHTML='<div class="es">No members in this category</div>';return;}
+  var h='';
+  list.forEach(function(m){
+    var ok=m.nm.length===12&&m.sm.length===12;
+    h+='<div class="mr" onclick="goM(\''+m.id+'\')">';
+    h+='<div class="av">'+ini(m.name)+'</div>';
+    h+='<div class="mri"><div class="mrn">'+m.name+'</div>';
+    h+='<div style="font-size:.69rem;color:var(--mu)">'+(m.addr||'No address')+'</div>';
+    h+='<div class="bd"><span class="dot '+dc(m.nm)+'"></span><span class="dl">NEPA '+m.nm.length+'/12</span> <span class="dot '+dc(m.sm)+'"></span><span class="dl">Security '+m.sm.length+'/12</span></div></div>';
+    h+='<div style="font-size:.69rem;font-weight:700;color:'+(ok?'var(--g)':'var(--red)')+'">'+( ok?'Paid':'Pending')+'</div></div>';
+  });
+  el.innerHTML=h;
+}
+function goM(id){swTab('home',document.querySelector('.tab-btn'));setTimeout(function(){openCard(id);},80);}
+function addOne(){
+  var name=document.getElementById('newN').value.trim();
+  var addr=document.getElementById('newA').value.trim();
+  if(!name){toast('Please enter a name');return;}
+  var id='M'+String(state.nid).padStart(4,'0');
+  state.members.push({id:id,name:name,addr:addr,nm:[],sm:[]});
+  state.nid++;sv();
+  document.getElementById('newN').value='';document.getElementById('newA').value='';
+  toast(name+' registered!');renderSum();
+}
+
+// ── OFFLINE ──
+function onOfS(){
+  var q=document.getElementById('ofSI').value.trim().toLowerCase();
+  var el=document.getElementById('ofR');
+  if(!q){el.classList.remove('vis');return;}
+  var ms=state.members.filter(function(m){return m.name.toLowerCase().indexOf(q)>-1;});
+  if(!ms.length){el.innerHTML='<div style="padding:11px;color:var(--mu);font-size:.82rem">No member found</div>';el.classList.add('vis');return;}
+  var h='';
+  ms.slice(0,8).forEach(function(m){
+    h+='<div class="ori" onclick="ofPick(\''+m.id+'\')">';
+    h+='<div class="av">'+ini(m.name)+'</div>';
+    h+='<div><div style="font-weight:600;font-size:.85rem">'+m.name+'</div>';
+    h+='<div style="font-size:.69rem;color:var(--mu)">'+(m.addr||'')+'</div></div></div>';
+  });
+  el.innerHTML=h;el.classList.add('vis');
+}
+function ofPick(id){
+  ofId=id;ofNS=[];ofSS=[];
+  document.getElementById('ofR').classList.remove('vis');document.getElementById('ofSI').value='';
+  var m=state.members.find(function(x){return x.id===id;});
+  document.getElementById('ofSelBox').innerHTML='<div class="smb"><div class="av">'+ini(m.name)+'</div><div class="smbi"><div class="smbn">'+m.name+'</div><div class="smbs">'+(m.addr||'')+' | NEPA:'+m.nm.length+'/12 Sec:'+m.sm.length+'/12</div></div><button class="smbx" onclick="ofClr()">X</button></div>';
+  ofGrid('n',m.nm);ofGrid('s',m.sm);
+  document.getElementById('ofNB').style.display='block';document.getElementById('ofSB').style.display='block';
+  document.getElementById('ofSub').disabled=true;
+}
+function ofGrid(t,paid){
+  var g=document.getElementById(t==='n'?'ofNG':'ofSG');var h='';
+  for(var i=0;i<12;i++){
+    if(paid.indexOf(i)>-1)h+='<div class="omc odone">'+MO[i].slice(0,3)+'</div>';
+    else h+='<div class="omc" id="o'+t+i+'" onclick="ofTog(\''+t+'\','+i+')">'+MO[i].slice(0,3)+'</div>';
+  }
+  g.innerHTML=h;
+}
+function ofTog(t,i){
+  var a=t==='n'?ofNS:ofSS;var p=a.indexOf(i);
+  if(p>-1)a.splice(p,1);else a.push(i);
+  var el=document.getElementById('o'+t+i);if(el)el.classList.toggle('osel',a.indexOf(i)>-1);
+  document.getElementById('ofSub').disabled=(!ofNS.length&&!ofSS.length);
+}
+function ofFY(t){
+  var m=state.members.find(function(x){return x.id===ofId;});if(!m)return;
+  var paid=t==='n'?m.nm:m.sm;var u=[];
+  for(var i=0;i<12;i++){if(paid.indexOf(i)===-1)u.push(i);}
+  if(t==='n')ofNS=u.slice();else ofSS=u.slice();
+  ofGrid(t,paid);
+  var a=t==='n'?ofNS:ofSS;
+  a.forEach(function(i){var el=document.getElementById('o'+t+i);if(el)el.classList.add('osel');});
+  document.getElementById('ofSub').disabled=(!ofNS.length&&!ofSS.length);
+}
+function recOffline(){
+  var m=state.members.find(function(x){return x.id===ofId;});if(!m)return;
+  if(!ofNS.length&&!ofSS.length)return;
+  var lines=[];
+  if(ofNS.length){ofNS.forEach(function(i){if(m.nm.indexOf(i)===-1)m.nm.push(i);});m.nm.sort(function(a,b){return a-b;});lines.push('NEPA: '+ofNS.map(function(i){return MO[i].slice(0,3);}).join(', ')+' (N'+fmt(ofNS.length*NR)+')');}
+  if(ofSS.length){ofSS.forEach(function(i){if(m.sm.indexOf(i)===-1)m.sm.push(i);});m.sm.sort(function(a,b){return a-b;});lines.push('Security: '+ofSS.map(function(i){return MO[i].slice(0,3);}).join(', ')+' (N'+fmt(ofSS.length*SR)+')');}
+  if(!state.offLog)state.offLog=[];
+  state.offLog.unshift({name:m.name,detail:lines.join(' | '),date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})});
+  if(state.offLog.length>30)state.offLog=state.offLog.slice(0,30);
+  sv();toast('Offline payment recorded for '+m.name+'!');renderSum();renderRec();ofClr();renderOfLog();
+}
+function ofClr(){
+  ofId=null;ofNS=[];ofSS=[];
+  document.getElementById('ofSelBox').innerHTML='';document.getElementById('ofNB').style.display='none';document.getElementById('ofSB').style.display='none';document.getElementById('ofSI').value='';document.getElementById('ofSub').disabled=true;
+}
+function renderOfLog(){
+  var el=document.getElementById('ofLog');if(!el)return;
+  var log=state.offLog||[];if(!log.length){el.innerHTML='';return;}
+  var h='<div class="stit" style="margin-top:10px">Recent Offline Payments</div>';
+  log.forEach(function(e){h+='<div class="ole"><strong>'+e.name+'</strong><span class="obadge">CASH</span><div style="font-size:.72rem;color:var(--mu);margin-top:3px">'+e.detail+' | '+e.date+'</div></div>';});
+  el.innerHTML=h;
+}
+
+// ── BULK UPLOAD ──
+var buPend=[];
+function swBT(t,btn){document.querySelectorAll('.butab').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');document.getElementById('buFS').style.display=t==='f'?'block':'none';document.getElementById('buPS').style.display=t==='p'?'block':'none';buClrPV();}
+function buFile(f){
+  if(!f)return;var n=f.name.toLowerCase();
+  if(n.endsWith('.csv')){var r=new FileReader();r.onload=function(e){buCSV(e.target.result);};r.readAsText(f);}
+  else if(n.endsWith('.xlsx')||n.endsWith('.xls')){
+    if(typeof XLSX==='undefined'){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=function(){buXLS(f);};document.head.appendChild(s);}
+    else buXLS(f);
+  }else toast('Please upload a .csv or .xlsx file');
+}
+function buXLS(f){var r=new FileReader();r.onload=function(e){var wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});var ws=wb.Sheets[wb.SheetNames[0]];var rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});var p=[];rows.forEach(function(row,i){var name=(row[0]||'').toString().trim();var addr=(row[1]||'').toString().trim();if(i===0&&name.toLowerCase()==='name')return;if(name)p.push({name:name,addr:addr});});buShowPV(p);};r.readAsArrayBuffer(f);}
+function buCSV(text){var lines=text.split(/\r?\n/).filter(function(l){return l.trim();});var p=[];lines.forEach(function(line,i){var parts=line.split(',');var name=(parts[0]||'').trim().replace(/^"|"$/g,'');var addr=(parts[1]||'').trim().replace(/^"|"$/g,'');if(i===0&&name.toLowerCase()==='name')return;if(name)p.push({name:name,addr:addr});});buShowPV(p);}
+function buPaste(){var text=document.getElementById('buPA').value.trim();if(!text){toast('Please paste some names first');return;}var p=text.split(/\r?\n/).filter(function(l){return l.trim();}).map(function(l){var pts=l.split(',');return{name:pts[0].trim(),addr:(pts[1]||'').trim()};}).filter(function(x){return x.name;});buShowPV(p);}
+function buShowPV(parsed){
+  if(!parsed.length){toast('No names found. Check your file.');return;}
+  var ex=[];state.members.forEach(function(m){ex.push(m.name.toLowerCase().trim());});
+  var newOnes=parsed.filter(function(p){return ex.indexOf(p.name.toLowerCase().trim())===-1;});
+  var dupes=parsed.length-newOnes.length;buPend=newOnes;
+  document.getElementById('buPVT').textContent='Found '+newOnes.length+' new member(s)'+(dupes?' ('+dupes+' duplicates skipped)':'');
+  var h='';newOnes.slice(0,50).forEach(function(p,i){h+='<div class="bupvr">'+(i+1)+'. '+p.name+(p.addr?'  -  '+p.addr:'')+'</div>';});
+  document.getElementById('buPVL').innerHTML=h;
+  document.getElementById('buMore').textContent=newOnes.length>50?'...and '+(newOnes.length-50)+' more':'';
+  document.getElementById('buPV').style.display='block';
+  document.getElementById('buCB').style.display=newOnes.length?'block':'none';
+}
+function buClrPV(){buPend=[];document.getElementById('buPV').style.display='none';document.getElementById('buCB').style.display='none';}
+function buConfirm(){
+  if(!buPend.length)return;var added=0;
+  buPend.forEach(function(p){var id='M'+String(state.nid).padStart(4,'0');state.members.push({id:id,name:p.name,addr:p.addr,nm:[],sm:[]});state.nid++;added++;});
+  sv();toast(added+' members added!');buClrPV();
+  var pa=document.getElementById('buPA');if(pa)pa.value='';var fi=document.getElementById('buFI');if(fi)fi.value='';
+  renderSum();
+}
+function buTemplate(){var csv='Name,Address (Optional)\nEmeka Okonkwo,No. 1 Main Street\nNgozi Adaeze,Block A Unit 3\nChukwu Nwosu,No. 7 River Road';var b=new Blob([csv],{type:'text/csv'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='Okpu_Orba_Template.csv';a.click();URL.revokeObjectURL(u);}
+
+// ── ADMIN AUTH ──
+function reqAdmin(btn){
+  if(curAdmin){swTab('admin',btn);return;}
+  pendAdminBtn=btn;
+  document.getElementById('adminLock').style.display='flex';
+  document.getElementById('aEmail').value='';document.getElementById('aPass').value='';document.getElementById('aerr').style.display='none';
+  setTimeout(function(){document.getElementById('aEmail').focus();},100);
+}
+// aPass listener added in initApp
+function doLogin(){
+  var email=document.getElementById('aEmail').value.trim().toLowerCase();
+  var pass=document.getElementById('aPass').value;
+  var found=null;
+  for(var i=0;i<admins.length;i++){if(admins[i].email.toLowerCase()===email&&admins[i].password===pass){found=admins[i];break;}}
+  if(found){
+    curAdmin={email:found.email,name:found.name,role:found.role};
+    document.getElementById('adminLock').style.display='none';
+    var bar=document.getElementById('adminBar');bar.style.display='flex';
+    document.getElementById('adminBarName').textContent=curAdmin.name+' ('+curAdmin.role+')';
+    if(pendAdminBtn){swTab('admin',pendAdminBtn);pendAdminBtn=null;}
+    toast('Welcome, '+curAdmin.name+'!');
+  } else {
+    document.getElementById('aerr').style.display='block';document.getElementById('aPass').value='';
+  }
+}
+function cancelLogin(){document.getElementById('adminLock').style.display='none';pendAdminBtn=null;}
+function doLogout(){
+  curAdmin=null;document.getElementById('adminBar').style.display='none';
+  swTab('home',document.querySelector('.tab-btn'));toast('Logged out successfully');
+}
+
+// ── ADMIN MANAGE PANEL ──
+function renderSAPanel(){
+  var wrap=document.getElementById('saPanel');if(!wrap)return;
+  if(!curAdmin){wrap.style.display='none';return;}
+  wrap.style.display='block';
+  var isSup=curAdmin.role==='super';
+  var h='<div class="stit">Admin Management</div>';
+  h+='<div style="background:#e8f7ef;border-radius:8px;padding:10px 12px;font-size:.8rem;color:var(--gd);margin-bottom:12px">Logged in as: <strong>'+curAdmin.name+'</strong><br><span style="font-size:.71rem;color:var(--mu)">'+curAdmin.email+'</span></div>';
+  if(isSup){
+    h+='<div style="font-size:.77rem;font-weight:700;color:var(--gd);margin-bottom:8px">Current Admin Accounts ('+admins.length+')</div>';
+    for(var i=0;i<admins.length;i++){
+      var a=admins[i];
+      h+='<div class="sa-row"><div><div class="sa-name">'+a.name+'</div><div class="sa-role">'+a.email+' | '+a.role+'</div></div>';
+      if(a.email.toLowerCase()!==curAdmin.email.toLowerCase())h+='<button class="sa-del" onclick="delA('+i+')">Remove</button>';
+      else h+='<span style="font-size:.7rem;color:var(--g);font-weight:700">You</span>';
+      h+='</div>';
+    }
+    h+='<div style="margin-top:14px;font-size:.77rem;font-weight:700;color:var(--gd);margin-bottom:8px">Add New Admin Account</div>';
+    h+='<input type="text" id="saName" placeholder="Full Name" style="width:100%;padding:10px 12px;border:2px solid var(--bo);border-radius:9px;font-size:.86rem;font-family:DM Sans,sans-serif;background:#f9fbfa;outline:none;margin-bottom:8px">';
+    h+='<input type="email" id="saEmail" placeholder="Email address" style="width:100%;padding:10px 12px;border:2px solid var(--bo);border-radius:9px;font-size:.86rem;font-family:DM Sans,sans-serif;background:#f9fbfa;outline:none;margin-bottom:8px">';
+    h+='<input type="password" id="saPass" placeholder="Set a password for them" style="width:100%;padding:10px 12px;border:2px solid var(--bo);border-radius:9px;font-size:.86rem;font-family:DM Sans,sans-serif;background:#f9fbfa;outline:none;margin-bottom:8px">';
+    h+='<select id="saRole" style="width:100%;padding:10px 12px;border:2px solid var(--bo);border-radius:9px;font-size:.85rem;font-family:DM Sans,sans-serif;background:#f9fbfa;outline:none;margin-bottom:8px"><option value="admin">Admin (standard)</option><option value="super">Super Admin (can manage admins)</option></select>';
+    h+='<button class="abtn" onclick="addA()">Add This Admin</button>';
+    h+='<div class="info-box" style="margin-top:10px"><strong>How to share login details:</strong><br>After adding, send the person their email + password via WhatsApp. Tell them to keep it secret. The Super Admin can remove any admin at any time.</div>';
+  } else {
+    h+='<div style="font-size:.82rem;color:var(--mu);padding:8px 0">You have standard admin access. Only Super Admins can add or remove other admin accounts.</div>';
+  }
+  wrap.innerHTML=h;
+}
+function delA(i){
+  if(!confirm('Remove this admin?'))return;
+  admins.splice(i,1);svA();renderSAPanel();toast('Admin removed');
+}
+function addA(){
+  var name=(document.getElementById('saName').value||'').trim();
+  var email=(document.getElementById('saEmail').value||'').trim().toLowerCase();
+  var pass=(document.getElementById('saPass').value||'');
+  var role=(document.getElementById('saRole').value||'admin');
+  if(!name||!email||!pass){toast('Please fill all fields');return;}
+  var exists=false;for(var i=0;i<admins.length;i++){if(admins[i].email.toLowerCase()===email){exists=true;break;}}
+  if(exists){toast('Email already exists');return;}
+  admins.push({name:name,email:email,password:pass,role:role});svA();renderSAPanel();
+  toast(name+' added as '+role+'! Share their login via WhatsApp.');
+}
+
+// ── DONATION ──────────────────────────────────────────────────────────────────
+var DON_KEY='okpu_donations_v1';
+function ldDon(){
+  try{var r=localStorage.getItem(DON_KEY);if(r)return JSON.parse(r);}catch(e){}
+  return{entries:[],total:0};
+}
+function svDon(){try{localStorage.setItem(DON_KEY,JSON.stringify(donations));}catch(e){}}
+var donations=ldDon();
+var selDonAmt=0;
+
+function selAmt(amt,el){
+  document.querySelectorAll('.don-amt').forEach(function(d){d.classList.remove('sel');});
+  el.classList.add('sel');
+  var inp=document.getElementById('donAmt');
+  if(amt===0){
+    selDonAmt=0;
+    inp.value='';
+    inp.focus();
+  } else {
+    selDonAmt=amt;
+    inp.value=amt;
+  }
+  document.getElementById('donBtn').disabled=selDonAmt<1;
+}
+
+function onDonInput(){
+  var v=parseInt(document.getElementById('donAmt').value)||0;
+  selDonAmt=v;
+  document.getElementById('donBtn').disabled=v<1;
+  // Deselect preset buttons if user typed custom
+  var matched=false;
+  document.querySelectorAll('.don-amt').forEach(function(d){
+    if(parseInt(d.textContent.replace(/[^0-9]/g,''))===v){d.classList.add('sel');matched=true;}
+    else d.classList.remove('sel');
+  });
+}
+
+function submitDon(){
+  if(selDonAmt<1)return;
+  var amt=selDonAmt;
+  var now=new Date();
+  var dateStr=now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  var timeStr=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  donations.entries.unshift({amt:amt,date:dateStr,time:timeStr});
+  donations.total=(donations.total||0)+amt;
+  if(donations.entries.length>100)donations.entries=donations.entries.slice(0,100);
+  svDon();
+  // Reset form
+  selDonAmt=0;
+  document.getElementById('donAmt').value='';
+  document.querySelectorAll('.don-amt').forEach(function(d){d.classList.remove('sel');});
+  document.getElementById('donBtn').disabled=true;
+  // Show success
+  var s=document.getElementById('donSuccess');
+  s.style.display='block';
+  setTimeout(function(){s.style.display='none';},4000);
+  renderDonate();
+  toast('💜 Thank you! ₦'+fmt(amt)+' donated anonymously!');
+}
+
+function renderDonate(){
+  var d=donations;
+  var totEl=document.getElementById('donTotalAmt');
+  var cntEl=document.getElementById('donTotalCount');
+  if(totEl)totEl.textContent='₦'+fmt(d.total||0);
+  if(cntEl)cntEl.textContent=(d.entries.length)+' anonymous donation'+(d.entries.length===1?'':'s');
+
+  var log=document.getElementById('donLog');
+  if(!log)return;
+  if(!d.entries.length){log.innerHTML='<div style="text-align:center;color:var(--muted);font-size:.82rem;padding:20px 0;">No donations yet  -  be the first! 💜</div>';return;}
+  var h='<div class="don-log-title">💜 Donation History (Anonymous)</div>';
+  d.entries.forEach(function(e){
+    h+='<div class="don-entry">';
+    h+='<div class="don-entry-amt">₦'+fmt(e.amt)+'</div>';
+    h+='<div class="don-entry-meta">Anonymous donation · '+e.date+' at '+e.time+'</div>';
+    h+='</div>';
+  });
+  log.innerHTML=h;
+}
+
+// ── NEWS ─────────────────────────────────────────────────────────────────────
+var NEWS_KEY='okpu_news_v1';
+function ldNews(){try{var r=localStorage.getItem(NEWS_KEY);if(r)return JSON.parse(r);}catch(e){}return[];}
+function svNews(){try{localStorage.setItem(NEWS_KEY,JSON.stringify(newsItems));}catch(e){}}
+var newsItems=ldNews();
+
+function renderNews(){
+  var compose=document.getElementById('newsCompose');
+  var feed=document.getElementById('newsFeed');
+  if(!compose||!feed)return;
+  if(curAdmin){
+    compose.innerHTML='<div class="news-compose">'+
+      '<div class="stit" style="margin-bottom:10px">Post Community News</div>'+
+      '<input type="text" id="newsTitleIn" placeholder="News title...">'+
+      '<textarea id="newsBodyIn" placeholder="Write your news or announcement here..."></textarea>'+
+
+```
+  '<button class="news-post-btn" onclick="postNews()">Publish News</button>'+
+  '</div>';
+```
+
+} else {
+compose.innerHTML=’<div class="news-locked">Community News - Only admins can post. Everyone can read below.</div>’;
+}
+if(!newsItems.length){
+feed.innerHTML=’<div class="news-empty">No news posted yet. Check back soon!</div>’;
+return;
+}
+var h=’’;
+newsItems.forEach(function(n,i){
+h+=’<div class="news-post-card">’;
+h+=’<div class="news-post-title">’+n.title+’</div>’;
+h+=’<div class="news-post-body">’+n.body.replace(/
+/g,’<br>’)+’</div>’;
+h+=’<div class="news-post-meta">’;
+h+=’<span class="news-post-badge">Admin Post</span>’;
+h+=’<span>’+n.by+’ - ‘+n.date+’</span>’;
+if(curAdmin){h+=’<button onclick="delNews('+i+')" style="margin-left:auto;background:none;border:none;color:var(--red);font-size:.72rem;cursor:pointer;">Delete</button>’;}
+h+=’</div></div>’;
+});
+feed.innerHTML=h;
+}
+
+function postNews(){
+var title=(document.getElementById(‘newsTitleIn’).value||’’).trim();
+var body=(document.getElementById(‘newsBodyIn’).value||’’).trim();
+if(!title||!body){toast(‘Please enter both title and news content’);return;}
+var now=new Date();
+newsItems.unshift({
+title:title,body:body,by:curAdmin.name||‘Admin’,
+date:now.toLocaleDateString(‘en-GB’,{day:‘numeric’,month:‘short’,year:‘numeric’})+’ ’+now.toLocaleTimeString(‘en-GB’,{hour:‘2-digit’,minute:‘2-digit’})
+});
+svNews();toast(‘News posted!’);renderNews();
+}
+
+function delNews(i){
+if(!confirm(‘Delete this news post?’))return;
+newsItems.splice(i,1);svNews();renderNews();toast(‘News deleted’);
+}
+
+function renderNewsPreview(){
+var el=document.getElementById(‘newsPreview’);
+if(!el)return;
+if(!newsItems.length){el.innerHTML=’’;return;}
+var h=’<div class="stit" style="margin-top:4px">Latest News</div>’;
+newsItems.slice(0,2).forEach(function(n){
+h+=’<div class="news-post-card" onclick="swTabByName('news')" style="cursor:pointer">’;
+h+=’<div class="news-post-title">’+n.title+’</div>’;
+h+=’<div class="news-post-body" style="max-height:40px;overflow:hidden">’+n.body+’</div>’;
+h+=’<div class="news-post-meta"><span class="news-post-badge">Admin</span><span>’+n.date+’</span><span style="margin-left:auto;color:var(--green);font-size:.7rem">Read more</span></div>’;
+h+=’</div>’;
+});
+el.innerHTML=h;
+}
+
+function swTabByName(t){
+document.querySelectorAll(’.page’).forEach(function(p){p.classList.remove(‘active’);});
+document.querySelectorAll(’.tab-btn’).forEach(function(b){b.classList.remove(‘active’);});
+document.getElementById(‘page-’+t).classList.add(‘active’);
+var btn=null;
+document.querySelectorAll(’.tab-btn’).forEach(function(b){if(b.textContent.toLowerCase().indexOf(t)>-1)btn=b;});
+if(btn)btn.classList.add(‘active’);
+if(t===‘news’)renderNews();
+}
+
+// ── MONTHLY REPORT ────────────────────────────────────────────────────────────
+var repType=‘nepa’;
+var repMonth=new Date().getMonth();
+
+function repSwitch(t,btn){
+repType=t;
+document.querySelectorAll(’.rep-tab2’).forEach(function(b){b.classList.remove(‘active’);});
+btn.classList.add(‘active’);
+renderReport();
+}
+
+function renderReportMonths(){
+var el=document.getElementById(‘repMonthTabs’);
+if(!el)return;
+var h=’’;
+MONTHS.forEach(function(mn,i){
+h+=’<button class="rep-mtab'+(i===repMonth?' active':'')+'" onclick="selRepMonth('+i+',this)">’+mn.slice(0,3)+’</button>’;
+});
+el.innerHTML=h;
+}
+
+function selRepMonth(i,btn){
+repMonth=i;
+document.querySelectorAll(’.rep-mtab’).forEach(function(b){b.classList.remove(‘active’);});
+btn.classList.add(‘active’);
+renderReport();
+}
+
+function renderReport(){
+var statsEl=document.getElementById(‘repStats’);
+var listEl=document.getElementById(‘repList’);
+if(!statsEl||!listEl)return;
+var m=state.members;
+var mName=MONTHS[repMonth];
+var paidMembers=m.filter(function(mb){
+var arr=repType===‘nepa’?mb.nm:mb.sm;
+return arr.indexOf(repMonth)>-1;
+});
+var unpaidCount=m.length-paidMembers.length;
+var typeIcon=repType===‘nepa’?‘NEPA Bill’:‘Security Levy’;
+statsEl.innerHTML=
+‘<div class="rep-stat nepa"><div class="rep-stat-num">’+paidMembers.length+’</div>’+
+‘<div class="rep-stat-lbl">Paid ‘+mName+’</div></div>’+
+‘<div class="rep-stat sec"><div class="rep-stat-num">’+unpaidCount+’</div>’+
+‘<div class="rep-stat-lbl">Unpaid ‘+mName+’</div></div>’;
+if(!paidMembers.length){
+listEl.innerHTML=’<div style="text-align:center;color:var(--muted);padding:20px 0;font-size:.83rem;">Nobody paid ‘+typeIcon+’ for ‘+mName+’ yet.</div>’;
+return;
+}
+var h=’<div class="rep-list-title">Members who paid ‘+typeIcon+’ for ‘+mName+’ (’+paidMembers.length+’)</div>’;
+paidMembers.forEach(function(mb,i){
+h+=’<div class="rep-member-row">’;
+h+=’<div class="av" style="width:30px;height:30px;font-size:.72rem;">’+ini(mb.name)+’</div>’;
+h+=’<div style="flex:1"><div class="rep-member-name">’+mb.name+’</div>’;
+h+=’<div class="rep-member-addr">’+(mb.addr||‘No address’)+’</div></div>’;
+h+=’<div style="font-size:.69rem;font-weight:700;color:var(--green);">#’+(i+1)+’</div>’;
+h+=’</div>’;
+});
+listEl.innerHTML=h;
+}
+
+// Safe init for all browsers including iOS Safari
+function initApp(){
+try {
+renderHome();
+var apEl2=document.getElementById(‘aPass’);
+if(apEl2)apEl2.addEventListener(‘keydown’,function(e){if(e.key===‘Enter’)doLogin();});
+} catch(e) {
+console.error(‘Init error:’, e);
+}
+}
+if(document.readyState===‘loading’){
+document.addEventListener(‘DOMContentLoaded’, initApp);
+} else {
+initApp();
+}
+
+} catch(err) {
+console.error(‘App error:’, err.message, err.stack);
+var d = document.getElementById(‘sumSec’);
+if(d) d.innerHTML = ‘<div style="padding:20px;text-align:center;color:red;font-size:.8rem;">Error: ‘+err.message+’</div>’;
+}
+});
+</script>
+
+</body>
+</html>
